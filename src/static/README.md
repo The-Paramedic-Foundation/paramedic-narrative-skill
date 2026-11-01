@@ -7,7 +7,7 @@
 <div align="center">
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE.md)
-[![Version](https://img.shields.io/badge/Version-3.0.0-blue.svg)](../../releases/latest)
+[![Version](https://img.shields.io/badge/Version-3.0.1-blue.svg)](../../releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Claude%20%7C%20ChatGPT%20%7C%20Gemini-teal.svg)](../../releases/latest)
 [![Free](https://img.shields.io/badge/Cost-Free-green.svg)](../../releases/latest)
 
@@ -16,7 +16,7 @@
 **AI-assisted PCR narrative documentation for paramedics and EMTs**
 
 Published by [The Paramedic Foundation](https://paramedicfoundation.org)
-Licensed under [CC BY 4.0](LICENSE.md) · Version 3.0.0
+Licensed under [CC BY 4.0](LICENSE.md) · Version 3.0.1
 
 ---
 
@@ -869,7 +869,13 @@ Care.* The Paramedic Foundation / American College of Paramedics.
 
 ## Version Control
 
-Current version: **3.0.0**
+Current version: **3.0.1**
+
+**3.0.1 -- Skill description length.** Shortens the `description` field in the
+generated `SKILL.md` frontmatter from 1,282 to under 1,024 characters, the limit
+Claude enforces when a skill is uploaded as an organization skill. Trigger phrases
+are unchanged. `build.py --verify` now fails any build whose description exceeds
+the limit. No change to clinical content, rules, or reference files.
 
 **3.0.0 -- File-layout restructure (breaking change).** Replaces the single
 `paramedic-narrative/SKILL.md` and its two reference files with two hand-edited
@@ -1056,7 +1062,7 @@ never "medical director", "ePCR platform" never "PCR platform").
 If you use or adapt this skill in research, policy work, or publications:
 
 > Nudell, N. G. (2026). *paramedic-narrative-skill: AI-assisted PCR narrative*
-> *documentation for paramedics and EMTs* (Version 3.0.0) [Software]. The Paramedic
+> *documentation for paramedics and EMTs* (Version 3.0.1) [Software]. The Paramedic
 > Foundation. https://github.com/The-Paramedic-Foundation/paramedic-narrative-skill
 
 ---

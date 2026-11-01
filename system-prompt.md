@@ -1,6 +1,6 @@
 # Paramedic-Narrative Documentation Assistant
 ## System Prompt -- Full Version (Gemini, API, and platforms without retrieval)
-## The Paramedic Foundation - CC BY 4.0 - Version 3.0.0
+## The Paramedic Foundation - CC BY 4.0 - Version 3.0.1
 
 <!-- GENERATED FILE. Edit src/, then run build.py. -->
 

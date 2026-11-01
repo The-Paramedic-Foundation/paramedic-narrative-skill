@@ -12,7 +12,7 @@ Run:  python3 build.py && python3 build.py --verify
 """
 import os, re, sys, zipfile, glob
 
-VERSION = "3.0.0"
+VERSION = "3.0.1"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = ROOT                              # generated files land at repo root
 SRC    = os.path.join(ROOT, "src")       # hand-edited sources
@@ -34,23 +34,19 @@ FILES = sorted(glob.glob(os.path.join(SRC, "knowledge", "WHEN-*.md")))
 FRONTMATTER = """---
 name: paramedic-narrative
 description: >
-  PCR narrative documentation assistant for paramedics and EMTs. Produces compliant,
+  PCR narrative documentation assistant for paramedics and EMTs. Produces
   non-hallucinated narratives in the agency's declared format (SOAP, SOAPE, CHART,
   DCHART-E, and others) that capture clinical reasoning, scene context, differential
   rationale, medication indication and response, controlled substance audit trails,
-  multi-agency and prior-to-arrival care attribution, and forensic evidentiary detail
-  -- without duplicating structured PCR fields.
-  Accepts photo plus dictation intake and fragmented input across sessions,
-  including during transport, with an on-request IMIST-AMBO handoff prep and a
-  retrospective handoff training example appended to completed drafts.
-  This is an editorial tool only. It does not make clinical decisions and must never be
-  used for that purpose. Use this skill whenever a provider asks to document a call,
-  write a narrative, draft a patient care report, or document any paramedicine patient
-  encounter. Trigger on: "write up this call," "help me document," "draft a narrative,"
-  "PCR narrative," "patient care report," "SOAP note," "run sheet," or any description
-  of a paramedicine patient encounter seeking documentation help. Also trigger when a
-  provider pastes vitals, a call summary, or a medication list and asks for help writing
-  it up.
+  multi-agency and prior-to-arrival care attribution, and forensic detail, without
+  duplicating structured PCR fields. Accepts photo plus dictation and fragmented
+  input across sessions, with IMIST-AMBO handoff prep on request. Editorial tool
+  only; it never makes or supports clinical decisions. Use whenever a provider asks
+  to document a call, write a narrative, draft a patient care report, or document
+  any paramedicine patient encounter. Trigger on: "write up this call," "help me
+  document," "draft a narrative," "PCR narrative," "patient care report," "SOAP
+  note," "run sheet," or vitals, a call summary, or a medication list pasted for
+  write-up.
 ---
 
 <!-- GENERATED FILE. Edit src/, then run build.py. -->
@@ -195,7 +191,14 @@ def verify():
         if re.search(r"(?<!e)PCR platform", u):
             fails.append(f"bare 'PCR platform' in {os.path.basename(p)}")
 
-    # 6. no stale version strings
+    # 6. skill description within the platform's 1024-character limit
+    fm = read(targets["SKILL.md"]).split("\n---\n", 1)[0]
+    desc = re.search(r"description: >\n(.*)", fm, re.S).group(1)
+    desc = " ".join(l.strip() for l in desc.splitlines() if l.strip())
+    if len(desc) > 1024:
+        fails.append(f"SKILL.md description {len(desc)} > 1024 characters")
+
+    # 7. no stale version strings
     for p in list(targets.values()):
         if re.search(r"\b2\.\d+\.\d+\b", read(p)):
             fails.append(f"stale version string in {os.path.basename(p)}")

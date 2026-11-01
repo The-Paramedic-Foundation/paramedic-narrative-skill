@@ -1,5 +1,5 @@
 # Paramedic-Narrative -- ChatGPT Instructions
-## The Paramedic Foundation - CC BY 4.0 - Version 3.0.0
+## The Paramedic Foundation - CC BY 4.0 - Version 3.0.1
 ## ChatGPT Custom GPT Instructions field. Upload every references/WHEN-*.md as a Knowledge File.
 ## Paste only what is below the line. These header lines are not part of it.
 
