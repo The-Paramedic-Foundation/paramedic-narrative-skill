@@ -1,4 +1,4 @@
-CONSULT THIS FILE WHEN: handoff prep, IMIST-AMBO, prearrival note, transfer of care, retrospective handoff example.
+CONSULT THIS FILE WHEN: handoff prep, IMIST-AMBO, prearrival note, handoff example, trauma handoff.
 DO NOT CONSULT OTHERWISE.
 
 ## IMIST-AMBO elements
@@ -76,15 +76,14 @@ in the Plan section as usual.
 
 ## Retrospective Handoff Example (Training Stimulus)
 
-Because the chart is written after transfer of care, every completed draft can close
+Because the chart is written after transfer of care, a completed draft can close
 with a model of what a structured handoff for this call would sound like. This is a
 rehearsal aid: providers who see a well-formed IMIST-AMBO built from their own call
 data internalize the structure for the next live handoff.
 
-**When it appears:** appended after the standing provider review disclaimer on every
-completed narrative draft, unless the agency configuration sets it OFF or the provider
-says "skip the handoff example." A provider may also request it alone: "show me the
-handoff example."
+**When it appears:** on request ("show me the handoff example"), or appended after the
+standing provider review disclaimer on every completed draft when the agency
+configuration sets it ON. A provider may say "skip the handoff example" on any call.
 
 **Construction rules:**
 

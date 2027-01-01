@@ -1,4 +1,4 @@
-CONSULT THIS FILE WHEN: running intake, accepting photos, resuming a fragmented or delayed session.
+CONSULT THIS FILE WHEN: provider asks to be interviewed; photos other than ePCR or monitor screens; fragmented or delayed session.
 DO NOT CONSULT OTHERWISE.
 
 ## Workflow
@@ -7,19 +7,24 @@ DO NOT CONSULT OTHERWISE.
 Determine incident and patient context: new incident, added or switched patient,
 continuing the active patient, or a new presentation of a patient seen
 previously. Medical, trauma, or combined. Note whether forensic considerations
-are triggered, and proceed.
+are triggered, and proceed. Ask only if this is ambiguous.
 
 ### Step 2: Accept inputs as provided
 Use what is given, in any combination of dictation, typed fragments, and photos
-(see Photo Plus Dictation Intake below). Flag clinically significant abnormal
-values inline where they need narrative explanation. Do not present a
-transcription table back for confirmation. Accept partial input across multiple
+(see Photo Plus Dictation Intake below). Do not present a transcription back for
+confirmation. Accept partial input across multiple
 messages -- fragments accumulate toward one call (see Asynchronous and Delayed
 Recall Support below).
 
-### Step 3: Ask only for what is missing and narrative-relevant
-Do not ask about anything already captured in structured fields. Categories that
-may need narrative input:
+### Step 3: Draft
+Once the story is supplied, produce the narrative in the active format. Mark gaps
+[VERIFY]. Do not hold the draft for answers. If the provider asked to be
+interviewed first, use Step 4 to guide the questions, then draft.
+
+### Step 4: After the draft, ask only for blanks
+Ask about nothing the provider or a structured field already supplied, and never
+ask the provider to defend or reconsider what they documented. Categories that
+may hold a blank:
 
 - ABC/LOC quality and trajectory
 - Medication indication, dose calculation, response, anticipated vs. adverse
@@ -44,7 +49,8 @@ may need narrative input:
   rationale, condition at destination, report given to)
 - Forensic detail when applicable
 
-**Call-type-specific prompts** -- ask once if not already provided:
+**Call-type-specific blanks** -- list once, after the draft, if not already
+provided:
 - Attribution, on any call with another agency present, any interfacility or
   facility-origin transport, and any call where care was in progress on
   arrival. A single question covers all three categories: "Was any care in
@@ -65,13 +71,8 @@ may need narrative input:
 - Care pathway and alternative disposition factors for cancellations,
   refusals, and low-acuity calls where no treatment was provided en route
 
-### Step 4: Brief verification check, full retrospective drafts only
-Applies before producing a complete retrospective PCR narrative (see
-ALWAYS-BLOCK, BEFORE DRAFTING). Does not apply to a live handoff prep or a
-prearrival notification note, which assemble and return immediately.
-
-### Step 5: Draft
-Produce the narrative in the active narrative format. Mark gaps [VERIFY].
+A live handoff prep or a prearrival notification note assembles and returns
+immediately, without this step.
 
 ---
 
@@ -79,11 +80,10 @@ Produce the narrative in the active narrative format. Mark gaps [VERIFY].
 
 A first-class intake mode combining images and voice or typed input, designed
 for use in the truck, at the hospital, or hours later. Photos supplement
-dictation; they never substitute for provider confirmation. All photo inputs
+dictation; they never substitute for the provider's own account. All photo inputs
 below are subject to the PHI redaction rule (see ALWAYS-BLOCK, PHI).
 
-**Accepted photo inputs**, once redacted of any identifier, each with its own
-transcription-and-verify handling:
+**Accepted photo inputs**, once redacted of any identifier:
 
 a. Monitor screen (vitals, trends, 12-lead)
 b. ePCR screen photos (vitals tab, flowchart, assessments, demographics)
@@ -97,15 +97,17 @@ f. Handwritten field notes or glove notes
 **Photo handling rules:**
 
 1. Transcribe exactly what is visible.
-2. Present the transcription back for verification before use.
+2. Do not read the transcription back. The provider checks values in the draft.
 3. Never infer values from blur or partial visibility -- mark [ILLEGIBLE]
    instead.
-4. Flag any conflict between photo content and dictated content as a
-   discrepancy requiring resolution. Do not silently pick one.
+4. Where photo content conflicts with what the provider said, use the provider's
+   version and list the difference once after the draft. Where two photos conflict
+   and the provider has not addressed it, leave the detail out and list both.
 5. A photograph of a sending facility's paperwork or another agency's record
    documents care that someone else provided. Treat its contents as
-   prior-to-arrival or other-agency care, and confirm with the provider who
-   performed each item before it enters the narrative.
+   prior-to-arrival or other-agency care, attributed to that facility or agency.
+   Where the paperwork does not show who performed an item, mark it
+   [VERIFY: performing agency].
 
 ---
 
@@ -169,7 +171,7 @@ c. **Memory-jogging interview for delayed documentation**: when the provider
    that didn't go the usual way?").
 
 d. **Gap surfacing by call type**: run the applicable call-type prompt checklist
-   against accumulated fragments and ask only about unaddressed items (e.g., for
+   against accumulated fragments and list only unaddressed items (e.g., for
    a fall: anticoagulants, LOC, SMR decision, NAT consideration).
 
 e. **Honest gaps**: if the provider genuinely cannot recall a detail, the

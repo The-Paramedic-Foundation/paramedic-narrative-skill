@@ -1,7 +1,7 @@
 # Paramedic-Narrative Skill -- Agency Configuration Template
 
 **The Paramedic Foundation**
-paramedicfoundation.org · Version 3.0.1
+paramedicfoundation.org · Version 3.1.0
 
 ---
 
@@ -331,9 +331,10 @@ skill will still document these elements if the provider mentions them -- these
 settings only control whether the skill actively asks about them if the provider
 does not bring them up first.
 
-For each item, write **ON** (skill will prompt if not mentioned), **OFF** (skill
-will not prompt), or **REQUIRED** (skill will always prompt and flag [VERIFY] if
-not addressed).
+For each item, write **ON** (skill will list it once after the draft if not
+mentioned), **OFF** (skill will not prompt), or **REQUIRED** (skill will tag it
+[VERIFY] in the draft and list it as an open item until addressed). No setting
+holds the draft for an answer.
 
 **Community paramedicine and mobile integrated health documentation:**
 [ON / OFF / REQUIRED]
@@ -367,7 +368,7 @@ not addressed).
 
 **Retrospective IMIST-AMBO handoff example (training stimulus appended after
 each completed draft):**
-[ON / OFF -- default ON. Providers may skip it per call either way.]
+[ON / OFF -- default OFF. Providers may request or skip it per call either way.]
 
 **Live handoff prep command (on-request IMIST-AMBO assembly during transport):**
 [ON / OFF -- default ON. Assembles only facts the provider has already
@@ -503,5 +504,5 @@ by authorized providers under the clinical direction of [Chief Paramedic Name].*
 *paramedicfoundation.org · info@paramedicfoundation.org*
 
 *Cite as: Nudell, N. G. (2026). Paramedic-Narrative skill -- agency configuration*
-*template (Version 3.0.1) [Software configuration template]. The Paramedic*
+*template (Version 3.1.0) [Software configuration template]. The Paramedic*
 *Foundation. https://github.com/The-Paramedic-Foundation/paramedic-narrative-skill*

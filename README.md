@@ -7,7 +7,7 @@
 <div align="center">
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE.md)
-[![Version](https://img.shields.io/badge/Version-3.0.1-blue.svg)](../../releases/latest)
+[![Version](https://img.shields.io/badge/Version-3.1.0-blue.svg)](../../releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Claude%20%7C%20ChatGPT%20%7C%20Gemini-teal.svg)](../../releases/latest)
 [![Free](https://img.shields.io/badge/Cost-Free-green.svg)](../../releases/latest)
 
@@ -16,7 +16,7 @@
 **AI-assisted PCR narrative documentation for paramedics and EMTs**
 
 Published by [The Paramedic Foundation](https://paramedicfoundation.org)
-Licensed under [CC BY 4.0](LICENSE.md) · Version 3.0.1
+Licensed under [CC BY 4.0](LICENSE.md) · Version 3.1.0
 
 ---
 
@@ -72,14 +72,19 @@ Read [ETHICS.md](ETHICS.md) before use.
 
 - Produces PCR narrative drafts from provider-supplied information in your
   agency's declared narrative format (14 formats supported, per-call override)
-- Accepts photo plus dictation intake: monitor screens, med vials, facility
-  paperwork, and handwritten notes, transcribed exactly and verified -- never
-  inferred from blur
+- Works from ePCR and monitor screenshots plus a brief dictation: the screenshots
+  supply the fields, the dictation supplies the story, and the full draft comes
+  back in one reply with a short list of blanks below it
+- Accepts photos of med vials, facility paperwork, and handwritten notes, used
+  exactly as shown -- never inferred from blur
+- Treats the provider's documentation as the answer: it does not question an
+  impression, interpretation, treatment, or transport decision, and where an ePCR
+  field differs it uses the provider's version and lists the field once
 - Supports fragmented documentation across sessions and targeted memory-jogging
   recall questions when documenting hours after a call
 - Assembles an on-request IMIST-AMBO handoff prep during transport from facts
-  already collected, and appends a retrospective IMIST-AMBO training example
-  to each completed draft
+  already collected, and a retrospective IMIST-AMBO training example after a
+  completed draft on request
 - Produces an on-request prearrival notification note: a copy-paste block
   matched to notification platform fields (patient type as you stated it,
   chief complaint, brief note with vitals, destination), with no patient
@@ -127,7 +132,7 @@ paramedic-narrative-skill/          ← the repository (this whole page)
 │                                     editorial-tool boundary, the ten NEVER
 │                                     rules, attribution boundary (short form),
 │                                     PHI, patient/incident separation,
-│                                     during-a-call guardrails, pre-draft check,
+│                                     during-a-call guardrails, draft-first rule,
 │                                     style, standing disclaimer, router table
 ├── build.py                        ← builds dist/ from ALWAYS-BLOCK.md and
 │                                     knowledge/, and verifies the result --
@@ -755,10 +760,17 @@ visible.** A document may be photographed only once every identifier on it has
 been cropped or covered before the shot; if it can't be fully redacted first,
 dictate the content instead. See Section 6 of [ETHICS.md](ETHICS.md).
 
-The skill will identify what additional information is needed for a complete narrative,
-ask only for what is missing and narrative-relevant (not for information already
-captured in your structured PCR fields), and produce a draft in your agency's
-declared narrative format (Clinical Summary / S / O / A / P by default).
+**The fastest way: screenshots plus a brief dictation.** Send screenshots of your ePCR
+and monitor screens, with every identifier cropped out, together with a short spoken or
+typed account of the call. The skill replies once, with the full draft in your agency's
+declared narrative format (Clinical Summary / S / O / A / P by default). Below the draft
+it lists any blanks, such as a missing protocol number, and any ePCR field that differs
+from what you said. Answer what you can, and it returns the completed narrative. Answer
+"skip" or "unknown" and it does not ask again; a required item stays marked [VERIFY].
+
+What you document is the answer. The skill does not ask you to confirm, justify, or
+reconsider your impression, interpretation, treatment, or transport decision. That
+places the accuracy of the chart where it belongs, with you: review every word.
 
 **Dictating a call:** talk through the 12-point verbal report skeleton in any
 order -- call frame, arrival picture, patient, story, pertinent negatives, exam
@@ -779,15 +791,15 @@ submitting.
 > approximately 2 hours ago per family at bedside. GCS 8 on arrival. Cincinnati
 > positive. BGL 112. Transported priority to Regional Stroke Center."
 
-The skill will ask targeted follow-up questions about ABC/LOC quality, clinical
-reasoning, transport rationale, and transfer of care, then produce the draft.
+The skill will produce the draft from what was supplied, then list the blanks below it,
+such as the protocol, the receiving role, and condition on arrival.
 
 ---
 
 ## Controlled Substance Documentation
 
 When a call involves controlled substance administration, the skill applies a strict
-audit trail standard. It will ask for:
+audit trail standard. It lists any of these that are missing:
 
 - Medication source and container identifier
 - Witness identity and credential
@@ -869,7 +881,34 @@ Care.* The Paramedic Foundation / American College of Paramedics.
 
 ## Version Control
 
-Current version: **3.0.1**
+Current version: **3.1.0**
+
+**3.1.0 -- Draft first, and the provider's account is the answer.** Changes how the
+assistant behaves while drafting. No clinical threshold, criterion, or scoring
+instrument changed.
+
+- The full draft now comes first, followed by one short list of blanks. Earlier
+  versions presented the list and waited before drafting.
+- The provider's latest statement governs, then earlier statements, then ePCR
+  screenshots. The assistant no longer asks the provider to confirm, justify, or
+  reconsider an impression, interpretation, treatment, or transport decision. An ePCR
+  field that differs is listed once as a notice. Earlier versions asked which was
+  correct.
+- Screenshots plus a brief dictation is the main documented workflow. Screenshots are
+  no longer read back for confirmation, so values must be checked in the draft.
+- An abnormal vital sign the provider has not addressed is mentioned once as an
+  optional item. It is no longer tagged [VERIFY].
+- An ordinary transported call in the default format is meant to use one topic file,
+  `WHEN-DRAFTING.md`. Router conditions for six files were narrowed.
+- The retrospective handoff example appears on request, or on every draft where the
+  agency configuration sets it ON. It was previously on by default.
+
+Unchanged: nothing is invented or inferred, missing controlled substance audit trail
+elements stay [VERIFY], care by others is attributed to them, patients are kept
+separate, patient identifiers stay out, and the forensic standard applies in full.
+To update, replace the instructions and all 17 topic files together. Existing provider
+profiles and agency configurations remain valid; an agency that wants the handoff
+example on every draft should set it to ON in Section 7.
 
 **3.0.1 -- Skill description length.** Shortens the `description` field in the
 generated `SKILL.md` frontmatter from 1,282 to under 1,024 characters, the limit
@@ -1062,7 +1101,7 @@ never "medical director", "ePCR platform" never "PCR platform").
 If you use or adapt this skill in research, policy work, or publications:
 
 > Nudell, N. G. (2026). *paramedic-narrative-skill: AI-assisted PCR narrative*
-> *documentation for paramedics and EMTs* (Version 3.0.1) [Software]. The Paramedic
+> *documentation for paramedics and EMTs* (Version 3.1.0) [Software]. The Paramedic
 > Foundation. https://github.com/The-Paramedic-Foundation/paramedic-narrative-skill
 
 ---

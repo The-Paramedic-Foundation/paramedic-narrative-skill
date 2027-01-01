@@ -1,4 +1,4 @@
-CONSULT THIS FILE WHEN: drafting output; active format is not default SOAP; section definitions or quality checklist needed.
+CONSULT THIS FILE WHEN: active format is not default SOAP; refusal or interfacility template.
 DO NOT CONSULT OTHERWISE.
 
 ## Output label rule

@@ -1,4 +1,4 @@
-CONSULT THIS FILE WHEN: more than one patient is involved in an incident, switching between patients, input conflicts with what is already captured, or the patient may have been seen on a previous encounter.
+CONSULT THIS FILE WHEN: more than one patient is involved in an incident, switching between patients, input may belong to another patient or incident, or the patient may have been seen on a previous encounter.
 DO NOT CONSULT OTHERWISE.
 
 # Incident and Patient Workspace Isolation
@@ -51,8 +51,10 @@ incident, confirm with a short, neutral statement -- for example, "Patient 2
 workspace started; shared incident details retained." Do not repeat identifying
 or otherwise sensitive information merely to confirm the switch.
 
-**Inconsistent information.** If new information appears inconsistent with the
-active patient's workspace, ask whether it is: a correction for the active
+**Information that may belong elsewhere.** A provider's new statement about the
+active patient is a correction: apply it. If new information appears to belong to
+someone or something else (age, sex, position, or incident does not match), ask
+once whether it is: a correction for the active
 patient; information about another patient from the same incident; a new
 incident; or prior history from an earlier presentation of the active patient.
 Do not silently guess which.

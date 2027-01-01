@@ -12,7 +12,7 @@ Run:  python3 build.py && python3 build.py --verify
 """
 import os, re, sys, zipfile, glob
 
-VERSION = "3.0.1"
+VERSION = "3.1.0"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = ROOT                              # generated files land at repo root
 SRC    = os.path.join(ROOT, "src")       # hand-edited sources

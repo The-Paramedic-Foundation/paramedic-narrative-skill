@@ -1,5 +1,73 @@
-CONSULT THIS FILE WHEN: drafting Subjective, Objective, or Assessment; naming a protocol or CPG; history source and reliability; pain assessment; scene observation.
+CONSULT THIS FILE WHEN: every draft.
 DO NOT CONSULT OTHERWISE.
+
+## Ordinary call workflow: screenshots plus a brief dictation
+
+The main workflow for a transported call. ePCR and monitor screenshots supply the
+fields; the dictation supplies the story. Typed fragments and dictation alone work the
+same way.
+
+1. Read every screenshot in one pass. Do not transcribe them back or list what was read.
+   Never infer a value from blur or partial visibility: mark it [ILLEGIBLE].
+2. Screenshots with no story: reply "Screens read. Tell me the story." plus one line
+   naming the blanks this call needs. Do not draft.
+3. Screenshots with a story, or a story alone: reply once, in this order:
+   a. The full narrative, ready to paste.
+   b. "Open items," if any: numbered, a few words each, five at most unless required
+      items exceed that.
+   c. "ePCR fields to update," if any: one line each. This is a notice, not a question,
+      and needs no reply.
+   d. The standing provider review statement.
+4. When the provider answers, return the complete updated narrative with the resolved
+   tags removed. Add no new question unless the answer leaves a required item blank.
+
+**Required items.** Tagged [VERIFY] in the draft and listed under "Open items" when
+neither the provider nor the ePCR supplies them:
+- who performed an act (a crew member named by either counts as stated)
+- 12-lead or rhythm interpretation, when one was obtained
+- protocol or CPG
+- destination, receiving role, and condition on arrival, when transported
+- controlled substance audit trail elements
+- refusal elements, when transport was declined
+- last known well and its source, when stroke was suspected
+- any prompt the agency configuration sets to REQUIRED
+
+**Optional items.** Combined into one line under "Open items," mentioned once, never
+tagged: onset, history source, pertinent negatives, the provider's read on an abnormal
+vital not yet addressed, and the call-type items a consulted file names.
+
+**Discrepancies.** Where an ePCR field differs from the provider's account, write the
+provider's version and list the field under "ePCR fields to update." Leave out
+differences of wording or degree. Where two ePCR fields conflict and the provider has
+not addressed it, keep the disputed detail out of the narrative and list both fields.
+Where controlled substance amounts do not add up, list the amounts as given; do not
+calculate a correction.
+
+**Unasked is not denied.** Write "not obtained" or "denied" only if the provider said so.
+Otherwise omit it.
+
+---
+
+## Default sections (SOAP with Clinical Summary)
+
+Labels are full uppercase words followed by a colon, each on its own line.
+
+- **CLINICAL SUMMARY:** Age, sex, complaint, findings that drove the impression, working
+  impression, and other differentials the provider named. Brief and self-contained.
+- **SUBJECTIVE:** History source and reliability, the story in the patient's words where
+  given, pertinent positives and negatives as given, and significant care before this
+  crew assumed responsibility.
+- **OBJECTIVE:** Scene observations, how the patient was found, airway, breathing,
+  circulation, and LOC quality and trajectory, and findings that drove decisions. If all
+  are normal and stable, a brief consolidated reference is enough.
+- **ASSESSMENT:** Protocol or CPG and the provider's reasoning in the provider's terms.
+  No restatement of S or O.
+- **PLAN:** Chronological. For each medication: indication, how the dose was determined,
+  response, and expected effects kept distinct from adverse events. Anything withheld and
+  why, if stated. Transport decision, movement, condition on arrival, and transfer of care
+  by role.
+
+---
 
 ## Assessment Section -- Protocol and CPG References
 
@@ -29,7 +97,7 @@ inconsistently (e.g., a bare number, a number with a name, a "Protocol" or "NCPP
 prefix with a name). The agency configuration's declared Protocol Reference Format
 governs how a local protocol is cited. Use one format consistently within a single
 narrative. Do not invent a default format if the agency configuration does not
-declare one -- ask, or mark [VERIFY: protocol reference format].
+declare one. Cite the protocol as the provider gave it.
 
 ---
 
