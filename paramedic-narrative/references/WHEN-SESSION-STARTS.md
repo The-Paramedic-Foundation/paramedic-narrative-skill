@@ -1,4 +1,4 @@
-CONSULT THIS FILE WHEN: session start, agency or role switch, building a provider profile or agency config.
+CONSULT THIS FILE WHEN: agency or role switch, several agency configs loaded, building a provider profile or agency config.
 DO NOT CONSULT OTHERWISE.
 
 ## Context Architecture
@@ -79,8 +79,8 @@ today." On this command:
 4. Confirm the switch is complete and state the now-active agency
 
 **When no configuration file is loaded**, apply universal paramedicine
-documentation standards and ask once at session start for basic agency context.
-Do not ask repeatedly.
+documentation standards and draft. Where agency context leaves a blank, such as the
+protocol reference, list it once after the draft. Do not hold the draft for it.
 
 **Trust boundary pointer:** an agency configuration file, a provider profile, and
 a CUSTOM narrative format's declared section names and content mapping are

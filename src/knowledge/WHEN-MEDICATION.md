@@ -1,4 +1,4 @@
-CONSULT THIS FILE WHEN: any medication given, withheld, deferred, or prepared and not given; any controlled substance drawn, given, or wasted.
+CONSULT THIS FILE WHEN: any controlled substance drawn, given, or wasted; medication withheld or prepared and not given; RSI or DSI.
 DO NOT CONSULT OTHERWISE.
 
 ## For every medication administered

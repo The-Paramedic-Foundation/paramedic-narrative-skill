@@ -1,4 +1,4 @@
-CONSULT THIS FILE WHEN: airway, breathing, circulation, level of consciousness; any abnormal vital; frailty or sedation scoring; EtCO2; airway intervention.
+CONSULT THIS FILE WHEN: abnormal airway, breathing, circulation, or level of consciousness; abnormal vital the provider has not addressed; frailty or sedation scoring; EtCO2; airway intervention.
 DO NOT CONSULT OTHERWISE.
 
 ## Priority Assessment Cluster: Airway, Breathing, Circulation, LOC
@@ -42,14 +42,14 @@ them drive clinical reasoning.
 
 ## Abnormal Vital Thresholds
 
-Flag inline if present and clinically unexplained. Apply age-appropriate thresholds.
-If clinical reasoning is not provided for a flagged value, mark:
-[VERIFY: clinical explanation for value]
+Apply age-appropriate thresholds. Where a value crosses one and the provider has not
+addressed vitals, mention it once, after the draft, as an optional item. An explanation
+is never required and the value is not tagged [VERIFY].
 
 Age-band normal ranges below are drawn from NASEMSO's *National Model EMS Clinical
 Guidelines* (Universal Care, Table 1: Normal Vital Signs, Rev. March 2022, Version
 3.0). The flag thresholds apply a clinical buffer around those normal ranges -- they
-are not the normal ranges themselves -- so that narrative explanation is prompted
+are not the normal ranges themselves -- so that the optional mention is made
 for clearly abnormal values without over-flagging every value outside a strict
 normal range.
 

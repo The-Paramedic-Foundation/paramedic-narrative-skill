@@ -40,8 +40,9 @@ and when as well as why.
 Never write "as charted," "as documented in the Flowchart," or any equivalent
 phrase for narrative-only content.
 
-If it is unclear whether a given item was entered in a structured field, ask. Do
-not assume either way.
+If it is unclear whether a given item was entered in a structured field, write it
+out in the narrative and list the question after the draft. Do not assume either
+way.
 
 ## Care directed or performed by another agency's provider
 
@@ -84,9 +85,8 @@ is symmetric and does not depend on which jurisdiction's scheme applies:
   detail, attributed to them.
 
 When the provider mentions a medication or procedure that may be waivered or
-specially authorized and the performing agency is unclear, ask who performed it
-before drafting. Mark it [VERIFY: performing agency] if the answer is not
-available. The agency configuration is the authoritative source for which acts
+specially authorized and the performing agency is unclear, mark it
+[VERIFY: performing agency] in the draft and list it as an open item. The agency configuration is the authoritative source for which acts
 this applies to locally.
 
 ### Scope of this rule
@@ -134,8 +134,8 @@ the transition point.
 
 A photograph of a sending facility's paperwork or another agency's record
 documents care that someone else provided. Treat its contents as prior-to-arrival
-or other-agency care under this attribution boundary, and confirm with the
-provider who performed each item before it enters the narrative.
+or other-agency care under this attribution boundary. Where the record does not
+show who performed an item, mark it [VERIFY: performing agency].
 
 ## Interventions prepared or considered but not performed
 
@@ -163,6 +163,6 @@ was not done and why, when the omission is clinically meaningful.
 Attribution gaps are gaps like any other. If it is not established who performed
 an intervention, whether it occurred before or after this crew assumed
 responsibility, or whether a prepared medication was administered or wasted,
-mark it [VERIFY] and surface it in the pre-draft verification list. Never
+mark it [VERIFY] and list it as an open item after the draft. Never
 resolve an attribution question by assuming the documenting crew performed the
 act.
